@@ -28,6 +28,7 @@ export default function CajaPage() {
   const db = useDB()
   const mounted = useMounted()
   const [payTarget, setPayTarget] = useState<Order | null>(null)
+  const [expandedSale, setExpandedSale] = useState<string | null>(null)
 
   const openOrders = mounted
     ? db.orders.filter((o) => o.status === "abierta").sort((a, b) => a.createdAt - b.createdAt)
@@ -124,17 +125,40 @@ export default function CajaPage() {
                       </div>
                       <ul className="divide-y divide-border">
                         {list.map((s) => (
-                          <li key={s.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                            <div className="flex items-center gap-2">
-                              {s.method === "Tarjeta" ? (
-                                <CreditCard className="size-4 text-muted-foreground" />
-                              ) : (
-                                <Banknote className="size-4 text-muted-foreground" />
-                              )}
-                              <span className="font-semibold text-foreground">{s.label}</span>
-                              <span className="text-muted-foreground">· {timeOf(s.paidAt)}</span>
-                            </div>
-                            <span className="font-bold text-foreground">{money(s.total)}</span>
+                          <li key={s.id} className="flex flex-col">
+                            <button
+                              onClick={() => setExpandedSale(expandedSale === s.id ? null : s.id)}
+                              className="flex w-full items-center justify-between px-4 py-3 text-sm hover:bg-secondary/20 text-left transition-colors"
+                            >
+                              <div className="flex items-center gap-2">
+                                {s.method === "Tarjeta" ? (
+                                  <CreditCard className="size-4 text-muted-foreground" />
+                                ) : (
+                                  <Banknote className="size-4 text-muted-foreground" />
+                                )}
+                                <span className="font-semibold text-foreground">{s.label}</span>
+                                <span className="text-muted-foreground">· {timeOf(s.paidAt)}</span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-bold text-foreground">{money(s.total)}</span>
+                                <span className="text-xs text-muted-foreground">
+                                  {expandedSale === s.id ? "▲" : "▼"}
+                                </span>
+                              </div>
+                            </button>
+                            {expandedSale === s.id && (
+                              <div className="bg-secondary/20 px-8 py-2 pb-3 border-t border-dashed border-border/60">
+                                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Detalle de la venta:</p>
+                                <ul className="space-y-1">
+                                  {(s.lines || []).map((l, idx) => (
+                                    <li key={idx} className="flex justify-between text-xs text-foreground/85">
+                                      <span>{l.qty}x {l.name}</span>
+                                      <span className="font-medium">{money(l.price * l.qty)}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
                           </li>
                         ))}
                       </ul>

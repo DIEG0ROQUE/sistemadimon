@@ -553,12 +553,12 @@ export function payOrder(orderId: string, method: string) {
   const total = orderTotal(orderObj)
   const paidAt = Date.now()
 
-  const newSale: Sale = {
+  const dbSale = {
     id: uid(),
     label: orderRaw.label,
     total,
     method,
-    paidAt,
+    paid_at: paidAt,
     lines: lines.map((l) => ({ name: l.name, qty: l.qty, price: l.price })),
   }
 
@@ -566,7 +566,7 @@ export function payOrder(orderId: string, method: string) {
   localOrders = localOrders.map((o) =>
     o.id === orderId ? { ...o, status: "cobrada", paid_at: paidAt, total, method } : o
   )
-  localSales = [...localSales, newSale]
+  localSales = [...localSales, dbSale]
   notify()
 
   // Guardado asíncrono en base de datos
@@ -577,7 +577,7 @@ export function payOrder(orderId: string, method: string) {
       .eq("id", orderId),
     supabase
       .from("sales")
-      .insert([newSale]),
+      .insert([dbSale]),
   ]).then(([orderRes, saleRes]) => {
     if (orderRes.error) console.error("Error updating order status:", orderRes.error)
     if (saleRes.error) console.error("Error saving sale:", saleRes.error)
