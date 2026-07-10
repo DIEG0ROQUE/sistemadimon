@@ -169,7 +169,11 @@ let localSales: Sale[] = []
 const listeners = new Set<() => void>()
 let isInitialized = false
 
+let cachedDB: DB | null = null
+let needsReassemble = true
+
 function notify() {
+  needsReassemble = true
   listeners.forEach((l) => l())
 }
 
@@ -347,7 +351,11 @@ function assembleDB(): DB {
 
 export function getDB(): DB {
   initSupabase()
-  return assembleDB()
+  if (needsReassemble || !cachedDB) {
+    cachedDB = assembleDB()
+    needsReassemble = false
+  }
+  return cachedDB
 }
 
 function subscribe(cb: () => void): () => void {
