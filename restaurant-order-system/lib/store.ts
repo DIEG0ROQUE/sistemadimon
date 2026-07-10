@@ -102,55 +102,78 @@ export function orderTotal(o: Order): number {
 function seedMenu() {
   const categories: Category[] = [
     { id: "hamburguesas", name: "Hamburguesas" },
-    { id: "papas", name: "Papas a la francesa" },
+    { id: "papas", name: "Papas" },
     { id: "tortas", name: "Tortas" },
     { id: "frappes", name: "Frappés" },
     { id: "crepas", name: "Crepas" },
     { id: "bebidas", name: "Bebidas" },
+    { id: "promociones", name: "Promociones" },
   ]
 
-  const burgerIng = ["Carne", "Queso", "Lechuga", "Jitomate", "Cebolla", "Mayonesa", "Catsup", "Mostaza"]
+  const burgerIng = ["Carne", "Jamón", "Queso amarillo", "Quesillo", "Lechuga", "Jitomate", "Cebolla"]
   const tortaIng = ["Frijoles", "Aguacate", "Jitomate", "Cebolla", "Chile", "Mayonesa", "Queso", "Crema"]
   const frappeIng = ["Crema batida", "Jarabe", "Chispas"]
-  const crepaIng = ["Lechera", "Crema batida", "Nueces"]
 
   const products: Product[] = [
-    { id: "sen-01", categoryId: "hamburguesas", name: "Sencilla", price: 75, ingredients: burgerIng },
-    { id: "dob-02", categoryId: "hamburguesas", name: "Doble carne", price: 105, ingredients: burgerIng },
-    { id: "bbq-03", categoryId: "hamburguesas", name: "BBQ", price: 95, ingredients: [...burgerIng, "Salsa BBQ", "Aros de cebolla"] },
-    { id: "haw-04", categoryId: "hamburguesas", name: "Hawaiana", price: 98, ingredients: [...burgerIng, "Piña", "Jamón"] },
-    { id: "toc-05", categoryId: "hamburguesas", name: "Con tocino", price: 110, ingredients: [...burgerIng, "Tocino"] },
-    { id: "esp-06", categoryId: "hamburguesas", name: "Especial de la casa", price: 130, ingredients: [...burgerIng, "Tocino", "Aguacate", "Huevo"] },
-    { id: "pol-07", categoryId: "hamburguesas", name: "Pollo crispy", price: 100, ingredients: ["Pollo crispy", "Queso", "Lechuga", "Jitomate", "Mayonesa"] },
-    { id: "pap-01", categoryId: "papas", name: "Papas francesas", price: 45, ingredients: ["Sal", "Catsup"] },
-    { id: "pap-02", categoryId: "papas", name: "Papas con queso", price: 65, ingredients: ["Sal", "Queso amarillo", "Tocino"] },
-    { id: "mil-01", categoryId: "tortas", name: "Milanesa", price: 70, ingredients: tortaIng },
-    { id: "jam-02", categoryId: "tortas", name: "Jamón", price: 55, ingredients: tortaIng },
-    { id: "cub-03", categoryId: "tortas", name: "Cubana", price: 85, ingredients: [...tortaIng, "Salchicha", "Milanesa", "Huevo"] },
-    { id: "pie-04", categoryId: "tortas", name: "Pierna", price: 75, ingredients: tortaIng },
-    { id: "cho-05", categoryId: "tortas", name: "Chorizo con huevo", price: 68, ingredients: tortaIng },
-    { id: "fra-01", categoryId: "frappes", name: "Vainilla", price: 55, ingredients: frappeIng },
-    { id: "fra-02", categoryId: "frappes", name: "Chocolate", price: 55, ingredients: frappeIng },
-    { id: "fra-03", categoryId: "frappes", name: "Oreo", price: 62, ingredients: frappeIng },
-    { id: "fra-04", categoryId: "frappes", name: "Café", price: 58, ingredients: frappeIng },
-    { id: "fra-05", categoryId: "frappes", name: "Fresa", price: 58, ingredients: frappeIng },
-    { id: "fra-06", categoryId: "frappes", name: "Caramelo", price: 60, ingredients: frappeIng },
-    { id: "fra-07", categoryId: "frappes", name: "Taro", price: 65, ingredients: frappeIng },
-    { id: "fra-08", categoryId: "frappes", name: "Matcha", price: 68, ingredients: frappeIng },
-    { id: "cre-01", categoryId: "crepas", name: "Nutella", price: 55, ingredients: crepaIng },
-    { id: "cre-02", categoryId: "crepas", name: "Cajeta", price: 50, ingredients: crepaIng },
-    { id: "cre-03", categoryId: "crepas", name: "Fresa con crema", price: 60, ingredients: crepaIng },
-    { id: "cre-04", categoryId: "crepas", name: "Nutella con plátano", price: 65, ingredients: crepaIng },
-    { id: "cre-05", categoryId: "crepas", name: "Queso crema", price: 58, ingredients: crepaIng },
-    { id: "cre-06", categoryId: "crepas", name: "Mermelada", price: 48, ingredients: crepaIng },
-    { id: "cre-07", categoryId: "crepas", name: "Lechera", price: 48, ingredients: crepaIng },
-    { id: "cre-08", categoryId: "crepas", name: "Mixta", price: 70, ingredients: crepaIng },
-    { id: "beb-01", categoryId: "bebidas", name: "Coca-Cola", price: 30, ingredients: ["Hielo"] },
-    { id: "beb-02", categoryId: "bebidas", name: "Agua natural", price: 18, ingredients: [] },
-    { id: "beb-03", categoryId: "bebidas", name: "Limonada", price: 35, ingredients: ["Hielo", "Azúcar"] },
-    { id: "beb-04", categoryId: "bebidas", name: "Naranjada", price: 35, ingredients: ["Hielo", "Azúcar"] },
-    { id: "beb-05", categoryId: "bebidas", name: "Té helado", price: 32, ingredients: ["Hielo"] },
-    { id: "beb-06", categoryId: "bebidas", name: "Café americano", price: 30, ingredients: ["Azúcar"] },
+    // Hamburguesas
+    { id: "burg-clasica", categoryId: "hamburguesas", name: "Burger Clásica", price: 89, ingredients: burgerIng },
+    { id: "burg-tocino", categoryId: "hamburguesas", name: "Burger Tocino", price: 105, ingredients: [...burgerIng, "Salchicha", "Tocino"] },
+    { id: "burg-hawaiana", categoryId: "hamburguesas", name: "Burger Hawaiana", price: 105, ingredients: [...burgerIng, "Salchicha", "Tocino", "Piña"] },
+    { id: "burg-4quesos", categoryId: "hamburguesas", name: "Burger Cuatro Quesos", price: 105, ingredients: ["Carne", "Tocino", "Queso manchego", "Queso amarillo", "Quesillo", "Queso mozzarella", "Lechuga", "Jitomate", "Cebolla"] },
+    { id: "burg-especial", categoryId: "hamburguesas", name: "Burger Especial", price: 120, ingredients: ["Carne", "Huevo", "Jamón", "Salchicha", "Tocino", "Queso manchego", "Queso amarillo", "Quesillo", "Queso mozzarella", "Lechuga", "Jitomate", "Cebolla"] },
+    { id: "burg-suprema", categoryId: "hamburguesas", name: "Burger Suprema", price: 159, ingredients: ["Doble carne", "Huevo", "Doble jamón", "Doble salchicha", "Doble tocino", "Doble queso manchego", "Doble queso amarillo", "Doble quesillo", "Doble queso mozzarella", "Lechuga", "Jitomate", "Cebolla"] },
+    { id: "burg-sencilla", categoryId: "hamburguesas", name: "Burger Sencilla Queso", price: 59, ingredients: ["Carne", "Queso amarillo", "Queso manchego"] },
+
+    // Papas
+    { id: "papa-francesa", categoryId: "papas", name: "Orden de Papas a la Francesa", price: 49, ingredients: ["Sal", "Catsup"] },
+    { id: "papa-salchipapa", categoryId: "papas", name: "Orden de Salchipapas", price: 65, ingredients: ["Sal", "Catsup", "Salchicha"] },
+
+    // Tortas (originales)
+    { id: "torta-milanesa", categoryId: "tortas", name: "Torta de Milanesa", price: 70, ingredients: tortaIng },
+    { id: "torta-jamon", categoryId: "tortas", name: "Torta de Jamón", price: 55, ingredients: tortaIng },
+    { id: "torta-cubana", categoryId: "tortas", name: "Torta Cubana", price: 85, ingredients: [...tortaIng, "Salchicha", "Milanesa", "Huevo"] },
+    { id: "torta-pierna", categoryId: "tortas", name: "Torta de Pierna", price: 75, ingredients: tortaIng },
+    { id: "torta-chorizo", categoryId: "tortas", name: "Torta de Chorizo con huevo", price: 68, ingredients: tortaIng },
+
+    // Frappés
+    { id: "frap-capuchino", categoryId: "frappes", name: "Frappé Capuchino", price: 45, ingredients: frappeIng },
+    { id: "frap-moka", categoryId: "frappes", name: "Frappé Moka", price: 49, ingredients: frappeIng },
+    { id: "frap-caramel", categoryId: "frappes", name: "Frappé Caramel", price: 59, ingredients: frappeIng },
+    { id: "frap-oreo", categoryId: "frappes", name: "Frappé de Oreo", price: 59, ingredients: frappeIng },
+    { id: "frap-mazapan", categoryId: "frappes", name: "Frappé de Mazapán", price: 59, ingredients: frappeIng },
+    { id: "frap-cajeta", categoryId: "frappes", name: "Frappé de Cajeta", price: 59, ingredients: frappeIng },
+    { id: "frap-fresa", categoryId: "frappes", name: "Frappé de Fresa", price: 69, ingredients: frappeIng },
+    { id: "frap-quesocrema", categoryId: "frappes", name: "Frappé Queso Crema con Zarzamora", price: 69, ingredients: frappeIng },
+
+    // Crepas
+    { id: "crep-sencilla", categoryId: "crepas", name: "Tricrepitas Sencilla", price: 49, ingredients: ["Nutella", "Zarzamora", "Cajeta", "Lechera"] },
+    { id: "crep-nutella-fruta", categoryId: "crepas", name: "Tricrepitas Nutella con fruta", price: 79, ingredients: ["Fresa", "Plátano", "Duraznos"] },
+    { id: "crep-cajeta", categoryId: "crepas", name: "Tricrepitas Cajeta", price: 79, ingredients: ["Nuez", "Nieve"] },
+    { id: "crep-queso-zarza", categoryId: "crepas", name: "Tricrepitas Queso Crema y Zarzamora", price: 79, ingredients: ["Queso crema", "Zarzamora"] },
+    { id: "crep-oreo", categoryId: "crepas", name: "Tricrepitas Oreo", price: 69, ingredients: ["Nutella", "Oreo"] },
+    { id: "crep-lechera", categoryId: "crepas", name: "Tricrepitas Lechera", price: 69, ingredients: ["Fresa", "Plátano", "Duraznos"] },
+    { id: "crep-pizzas", categoryId: "crepas", name: "Tricrepizzas", price: 79, ingredients: ["Queso mozzarella", "Salsa de tomate", "Peperoni"] },
+    { id: "crep-jamon", categoryId: "crepas", name: "Tricrepitas Jamón", price: 79, ingredients: ["Queso crema", "Queso mozzarella", "Jamón"] },
+    { id: "crep-hawaiana", categoryId: "crepas", name: "Tricrepizzas Hawaiana", price: 79, ingredients: ["Queso mozzarella", "Salsa de tomate", "Piña"] },
+    { id: "crep-triple", categoryId: "crepas", name: "Tricrepitas Triple Antojo", price: 79, ingredients: ["Tres sabores"] },
+    { id: "crep-zuzu", categoryId: "crepas", name: "Tricrepitas Zuzu", price: 85, ingredients: ["Nutella", "Philadelphia", "Durazno", "Fresa"] },
+    { id: "crep-choco-oreo", categoryId: "crepas", name: "Tricrepitas Choco Oreo", price: 79, ingredients: ["Nutella", "Philadelphia", "Plátano", "Oreo"] },
+    { id: "crep-suprema", categoryId: "crepas", name: "Tricrepitas Supremas", price: 119, ingredients: ["Nutella", "Philadelphia", "Lechera", "Fresa", "Duraznos", "Plátano", "Oreo", "Nieve"] },
+
+    // Bebidas
+    { id: "beb-limonada-nat", categoryId: "bebidas", name: "Limonada Natural", price: 32, ingredients: ["Hielo", "Azúcar"] },
+    { id: "beb-limonada-min", categoryId: "bebidas", name: "Limonada Mineral", price: 35, ingredients: ["Hielo", "Azúcar"] },
+    { id: "beb-cafe", categoryId: "bebidas", name: "Café", price: 20, ingredients: ["Azúcar"] },
+    { id: "beb-capuchino-cal", categoryId: "bebidas", name: "Capuchino Caliente", price: 35, ingredients: ["Azúcar"] },
+    { id: "beb-agua", categoryId: "bebidas", name: "Agua del Día", price: 25, ingredients: ["Hielo"] },
+    { id: "beb-refresco", categoryId: "bebidas", name: "Refrescos", price: 30, ingredients: ["Hielo"] },
+
+    // Promociones
+    { id: "prom-combo-sencilla", categoryId: "promociones", name: "Combo Sencilla (Burger + Papas + Limonada)", price: 99, ingredients: [] },
+    { id: "prom-2frappes", categoryId: "promociones", name: "Combo 2 Frappés", price: 99, ingredients: [] },
+    { id: "prom-torta-pastor", categoryId: "promociones", name: "Torta de Pastor (Promo)", price: 60, ingredients: ["Pastor", "Cebolla", "Cilantro", "Piña"] },
+    { id: "prom-capu-mini", categoryId: "promociones", name: "Capuchino Caliente + Minicrepa", price: 40, ingredients: [] },
+    { id: "prom-hazlo-combo", categoryId: "promociones", name: "Hazlo Combo Extra (+Papas y Agua del día)", price: 39, ingredients: [] },
   ]
 
   return { categories, products }

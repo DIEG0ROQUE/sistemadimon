@@ -7,7 +7,7 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Rewrite clean URLs to their .html equivalent internally
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+  # Serve clean URLs internally by checking if the requested path + .html exists
+  RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.*)$ $1.html [L]
 </IfModule>
